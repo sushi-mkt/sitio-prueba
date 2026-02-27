@@ -1,13 +1,16 @@
-*, *::before, *::after{
+*, 
+*::before, 
+*::after{
 	box-sizing: border-box;
-	margin: 0;
-	padding: 0;
+	margin:0;
+	padding:0;
 }
 body{
 	background: #f2f2f2;
-	font-family: 'Roboto', sans-serif;
+	font-family: 'Open Sans', sans-serif;
 	display: flex;
 	justify-content: center;
+	flex-wrap: wrap;
 }
 .grid{
 	width: 90%;
@@ -16,6 +19,7 @@ body{
 	gap: 20px; 
 	grid-template-columns: repeat(3, 1fr);
 	min-height: 100vh;
+	font-size: 16px;
 
 	header{
 		padding: 30px 0; 
@@ -23,9 +27,12 @@ body{
 		display: flex; 
 		flex-wrap: nowrap; 
 		justify-content: space-between;
+		h1{
+			font-size: clamp(1.25rem, 2vw, 2.2rem);
+		}
 		li{
 			display: inline-block;
-			margin-left: 20px;
+			margin-left: clamp(15px, 2.5vw, 30px);
 		}
 	}
 	main{
@@ -68,4 +75,85 @@ body{
 		}
 	}
 	footer{grid-column: 1 / -1; text-align: center;}
+	
+	@media screen and (max-width: 500px) {
+		& {
+			grid-template-columns: repeat(1, 1fr);
+		}
+	}
+	
+	@media screen and (min-width: 501px) and (max-width: 769px) {
+		& {
+			main{
+				grid-column: 1 / -1;
+			}
+			aside{
+				grid-column: 1 / -1;
+			}
+		}
+	}
+}
+.practica{
+	width: 90%;
+	background: #ccc;
+	margin: 40px 0;
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 20px;
+
+	article {
+		img{
+		width: 100%;
+		}
+	}
+
+	@media screen and (max-width: 500px) {
+		& {
+			grid-template-columns: repeat(1, 1fr);
+		}
+	}
+	@media screen and (min-width: 501px) and (max-width: 1000px) {
+		& {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+}
+
+.contenedor{
+	width: 90%;
+	max-width: 500px;
+	margin: 40px 0;
+
+	.card{
+		background: #fff;
+		box-shadow:  2px 2px 20px #rgba(0, 0, 0, 0.2);
+		border-radius: 5px;
+		overflow: hidden;
+
+		img{
+			width: 100%;
+			max-height: 250px;
+			object-fit: cover;
+		}
+		.textos{
+			padding: 28px;
+			h3{
+				font-size: clamp(20px, 2vw, 30px);
+				margin-bottom: 10px;
+			}
+			p{
+				font-size: clamp(20px, 20vw, 30px);
+				margin-bottom: 20px;
+			}
+			a{
+				background: #000;
+				color: #fff;
+				text-decoration: none;
+				display: inline-block;
+				padding: 10px 30px;
+				font-size: 20px;
+				border-radius: 5px;
+			}
+		}
+	}
 }
